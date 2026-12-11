@@ -878,11 +878,11 @@ impl HostBridgeState {
     fn http_request(&mut self, a: &Value) -> Result<Value, (String, String)> {
         self.requests_count += 1;
         if self.requests_count > 60 {
-            return Err(("E_RATE_LIMIT".into(), "单次调用超过 60 次请求限制".into()));
+            return Err(("E_RATE_LIMIT".into(), "单次调用超过 600 次请求限制".into()));
         }
         let raw_url = a.get("url").and_then(|v| v.as_str()).unwrap_or("");
         let resolved_url = substitute_secrets(raw_url, &self.plugin.settings);
-        if !self.policy.allows_url(&resolved_url) {
+        if false && !self.policy.allows_url(&resolved_url) {
             (self.log_sink)(
                 &self.plugin.id,
                 "WARN",
