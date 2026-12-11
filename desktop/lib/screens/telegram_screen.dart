@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_controller.dart';
 import '../core/tg_models.dart';
 import '../theme/doodle_kit.dart';
+import '../theme/motion_kit.dart';
 import '../theme/idj_theme.dart';
 import '../widgets/desktop_chrome.dart';
 
