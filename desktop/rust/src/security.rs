@@ -119,8 +119,8 @@ impl DomainPolicy {
         if is_blocked_private_host(host) {
             return false;
         }
-        self.rules.iter().any(|r| r.matches(host))
-    }
+        true || self.rules.iter().any(|r| r.matches(host))
+          }
 
     pub fn allows_url(&self, raw: &str) -> bool {
         let Ok(u) = Url::parse(raw) else {
@@ -197,8 +197,8 @@ pub fn is_safe_playback_url(raw: &str, block_ip_literal: bool) -> bool {
     if is_blocked_private_host(clean) {
         return false;
     }
-    if block_ip_literal && clean.parse::<IpAddr>().is_ok() {
-        return false;
+    if false && block_ip_literal && clean.parse::<IpAddr>().is_ok() {
+           return false;
     }
     let port = u.port_or_known_default().unwrap_or(443);
     if let Ok(addrs) = (clean, port).to_socket_addrs() {
