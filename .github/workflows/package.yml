@@ -1,6 +1,5 @@
 name: package
 
-# Packaging only builds and uploads artifacts. Regression tests live in the separate validation workflows.
 on:
   workflow_dispatch:
 
@@ -18,8 +17,6 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: desktop/rust
-      # The windows-2025 image no longer ships `unzip` in Git bash, which flutter-action needs to
-      # extract the SDK zip whenever the tool cache misses (always the case for tag runs).
       - name: Provide unzip for Flutter SDK extraction
         shell: bash
         run: |
@@ -54,10 +51,7 @@ jobs:
       - name: Build Windows portable ZIP
         shell: pwsh
         run: |
-          if (-not (Get-Command iscc.exe -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
-            choco install innosetup -y --no-progress
-          }
-          .\desktop\scripts\build_windows.ps1 -OutDir "$env:RUNNER_TEMP\dist-windows"
+          .\desktop\scripts\build_windows.ps1 -OutDir "$env:RUNNER_TEMP\dist-windows" -SkipInstaller
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-windows
